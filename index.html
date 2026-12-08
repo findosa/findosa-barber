@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#0b0b0c" />
+  <title>Findosa Barber — Woluwe-Saint-Lambert</title>
+  <style>
+    :root {
+      --bg: #0b0b0c;
+      --surface: #141417;
+      --surface-2: #1c1c21;
+      --border: #2a2a32;
+      --text: #f5f5f7;
+      --muted: #a1a1aa;
+      --accent: #d4af37;
+      --accent-text: #0b0b0c;
+      --success: #22c55e;
+      --danger: #ef4444;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 64px;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(11, 11, 12, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+    .brand-name {
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+    }
+    .brand-sub {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+    .btn:hover { border-color: var(--accent); }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.14);
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+    }
+    .btn-sm { padding: 6px 10px; font-size: 0.78rem; }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 18px 16px;
+    }
+
+    .hero {
+      background: linear-gradient(145deg, #17171b 0%, #0f0f12 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 18px;
+      margin-bottom: 18px;
+    }
+    .hero h1 { font-size: 1.55rem; margin-bottom: 6px; }
+    .hero p { color: var(--muted); font-size: 0.92rem; margin-bottom: 14px; }
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.8rem;
+    }
+    .pill {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 999px;
+      color: var(--text);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 10px;
+    }
+    .service-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      cursor: pointer;
+      text-align: left;
+      transition: 0.15s ease;
+    }
+    .service-item.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+    .service-top {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .service-price { color: var(--accent); }
+    .service-meta { font-size: 0.8rem; color: var(--muted); }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 600px) {
+      .form-grid-2 { grid-template-columns: 1fr 1fr; }
+    }
+
+    label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    input, select, textarea {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .slots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .slot-btn {
+      padding: 8px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .slot-btn.selected {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 10px;
+    }
+    .gallery img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .notice {
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 12px;
+      font-size: 0.88rem;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      margin-bottom: 14px;
+      padding-bottom: 4px;
+    }
+    .tab-btn {
+      white-space: nowrap;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+
+    .booking-row {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .day-row {
+      display: grid;
+      grid-template-columns: 110px 1fr 1fr auto;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.85rem;
+    }
+    @media (max-width: 560px) {
+      .day-row { grid-template-columns: 1fr 1fr; }
+    }
+
+    .hidden { display: none !important; }
+    .muted { color: var(--muted); font-size: 0.84rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="brand-name" id="hdrName">Findosa Barber</span>
+      <span class="brand-sub" id="hdrSub">Woluwe-Saint-Lambert, Bruxelles</span>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-sm" id="btnClientView">Réserver</button>
+      <button class="btn btn-sm btn-primary" id="btnAdminToggle">Espace Barber</button>
+    </div>
+  </header>
+
+  <main class="container" id="clientApp">
+    <section class="hero">
+      <h1 id="heroTitle">Findosa Barber</h1>
+      <p id="heroDesc">Coupes nettes, barbe précise et service sur rendez-vous à Woluwe-Saint-Lambert.</p>
+      <div class="pills">
+        <span class="pill" id="pillLocation">📍 Woluwe-Saint-Lambert</span>
+        <span class="pill" id="pillHours">🕒 Week-end 09h00 – 17h00</span>
+        <span class="pill" id="pillSync">💾 Local</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-title">1. Choisis ta prestation</div>
+      <div class="services-grid" id="servicesList"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-title">2. Choisis une date et un créneau</div>
+      <div class="form-grid form-grid-2">
+        <div>
+          <label for="bookingDate">Date</label>
+          <input type="date" id="bookingDate" />
+        </div>
+        <div>
+          <label>Créneaux disponibles</label>
+          <div class="slots" id="slotsContainer"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-title">3. Tes coordonnées (confirmation Email &amp; SMS)</div>
+      <form id="bookingForm" class="form-grid">
+        <div class="form-grid form-grid-2">
+          <div>
+            <label for="clientName">Prénom et nom *</label>
+            <input type="text" id="clientName" required placeholder="Ex. Mehdi Dupont" />
+          </div>
+          <div>
+            <label for="clientPhone">Numéro de téléphone (SMS) *</label>
+            <input type="tel" id="clientPhone" required placeholder="Ex. +32 470 00 00 00" />
+          </div>
+        </div>
+        <div>
+          <label for="clientEmail">Adresse email *</label>
+          <input type="email" id="clientEmail" required placeholder="Ex. mehdi@exemple.be" />
+        </div>
+        <div>
+          <label for="clientNote">Remarque (optionnel)</label>
+          <input type="text" id="clientNote" placeholder="Ex. Dégradé à blanc, contours nets..." />
+        </div>
+        <button type="submit" class="btn btn-primary" id="submitBookingBtn">Confirmer mon rendez-vous</button>
+      </form>
+      <div id="bookingConfirmation"></div>
+    </section>
+
+    <section class="card hidden" id="galleryCard">
+      <div class="card-title">Galerie</div>
+      <div class="gallery" id="galleryGrid"></div>
+    </section>
+  </main>
+
+  <section class="container hidden" id="adminApp">
+    <div class="card" id="adminLoginBox">
+      <div class="card-title">Connexion Espace Barber</div>
+      <p class="muted" style="margin-bottom:10px;">Code PIN par défaut : 1234</p>
+      <div style="display:flex;gap:8px;">
+        <input type="password" id="pinInput" placeholder="Code PIN" maxlength="10" />
+        <button class="btn btn-primary" id="pinSubmitBtn">Entrer</button>
+      </div>
+      <p id="pinError" style="color:var(--danger);font-size:0.82rem;margin-top:8px;"></p>
+    </div>
+
+    <div id="adminPanel" class="hidden">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="tabPlanning">Rendez-vous</button>
+        <button class="tab-btn" data-tab="tabSchedule">Horaires</button>
+        <button class="tab-btn" data-tab="tabServices">Prestations</button>
+        <button class="tab-btn" data-tab="tabCustom">Identité &amp; Look</button>
+        <button class="tab-btn" data-tab="tabNotif">Email &amp; SMS</button>
+        <button class="tab-btn" data-tab="tabCloud">Cloud &amp; Synchro</button>
+      </div>
+
+      <div class="card" id="tabPlanning">
+        <div class="card-title">
+          <span>Rendez-vous enregistrés</span>
+          <button class="btn btn-sm btn-primary" id="refreshCloudBtn">Actualiser</button>
+        </div>
+        <div id="adminBookingsList"></div>
+      </div>
+
+      <div class="card hidden" id="tabSchedule">
+        <div class="card-title">Jours et heures d'ouverture</div>
+        <div id="scheduleEditor"></div>
+        <div class="form-grid form-grid-2" style="margin-top:12px;">
+          <div>
+            <label for="slotStepSelect">Pas des créneaux</label>
+            <select id="slotStepSelect">
+              <option value="15">Toutes les 15 min</option>
+              <option value="30">Toutes les 30 min</option>
+              <option value="60">Toutes les 60 min</option>
+            </select>
+          </div>
+          <div>
+            <label for="closedDatesInput">Dates fermées exceptionnelles (AAAA-MM-JJ, séparées par virgule)</label>
+            <input type="text" id="closedDatesInput" placeholder="2026-12-25, 2027-01-01" />
+          </div>
+        </div>
+        <button class="btn btn-primary" style="margin-top:12px;" id="saveScheduleBtn">Enregistrer les horaires</button>
+      </div>
+
+      <div class="card hidden" id="tabServices">
+        <div class="card-title">Prestations et tarifs</div>
+        <div id="servicesEditor"></div>
+        <div class="form-grid form-grid-2" style="margin-top:12px;">
+          <div>
+            <label for="newSrvName">Nouvelle prestation</label>
+            <input type="text" id="newSrvName" placeholder="Ex. Coupe + Soin barbe" />
+          </div>
+          <div>
+            <label for="newSrvPrice">Prix (€)</label>
+            <input type="number" id="newSrvPrice" min="0" step="1" placeholder="25" />
+          </div>
+          <div>
+            <label for="newSrvDuration">Durée (minutes)</label>
+            <input type="number" id="newSrvDuration" min="5" step="5" placeholder="45" />
+          </div>
+          <div style="display:flex;align-items:flex-end;">
+            <button class="btn btn-primary" style="width:100%;" id="addServiceBtn">Ajouter la prestation</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card hidden" id="tabCustom">
+        <div class="card-title">Identité, apparence et photos</div>
+        <div class="form-grid form-grid-2">
+          <div>
+            <label for="cfgName">Nom du salon</label>
+            <input type="text" id="cfgName" />
+          </div>
+          <div>
+            <label for="cfgCity">Commune / Adresse</label>
+            <input type="text" id="cfgCity" />
+          </div>
+          <div>
+            <label for="cfgAccent">Couleur d'accentuation</label>
+            <input type="color" id="cfgAccent" style="height:42px;padding:4px;" />
+          </div>
+          <div>
+            <label for="cfgPin">Nouveau code PIN Barber</label>
+            <input type="text" id="cfgPin" />
+          </div>
+        </div>
+        <div style="margin-top:10px;">
+          <label for="cfgDesc">Texte de présentation</label>
+          <textarea id="cfgDesc" rows="2"></textarea>
+        </div>
+        <div style="margin-top:10px;">
+          <label for="cfgGallery">Liens photos galerie (1 URL par ligne)</label>
+          <textarea id="cfgGallery" rows="3" placeholder="https://..."></textarea>
+        </div>
+        <button class="btn btn-primary" style="margin-top:12px;" id="saveCustomBtn">Enregistrer l'apparence</button>
+      </div>
+
+      <div class="card hidden" id="tabNotif">
+        <div class="card-title">Notifications Email &amp; SMS</div>
+        <div class="form-grid form-grid-2">
+          <div>
+            <label for="ejsService">EmailJS Service ID</label>
+            <input type="text" id="ejsService" placeholder="service_xxxxxx" />
+          </div>
+          <div>
+            <label for="ejsTemplate">EmailJS Template ID</label>
+            <input type="text" id="ejsTemplate" placeholder="template_xxxxxx" />
+          </div>
+          <div>
+            <label for="ejsKey">EmailJS Public Key</label>
+            <input type="text" id="ejsKey" placeholder="xxxxxxxxxxxxx" />
+          </div>
+          <div>
+            <label for="webhookUrl">Webhook SMS / Automatisation (URL)</label>
+            <input type="url" id="webhookUrl" placeholder="https://hook.eu1.make.com/..." />
+          </div>
+        </div>
+        <button class="btn btn-primary" style="margin-top:12px;" id="saveNotifBtn">Enregistrer les notifications</button>
+      </div>
+
+      <div class="card hidden" id="tabCloud">
+        <div class="card-title">Synchronisation Supabase</div>
+        <div class="form-grid">
+          <div>
+            <label for="sbUrl">Supabase Project URL</label>
+            <input type="url" id="sbUrl" placeholder="https://xxxx.supabase.co" />
+          </div>
+          <div>
+            <label for="sbKey">Supabase anon public key</label>
+            <input type="text" id="sbKey" placeholder="eyJhbGciOi..." />
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;">
+          <button class="btn btn-primary" id="saveCloudBtn">Enregistrer &amp; Synchroniser</button>
+          <button class="btn" id="copySqlBtn">Copier le script SQL Supabase</button>
+        </div>
+        <pre id="sqlBox" style="margin-top:12px;background:var(--bg);border:1px solid var(--border);padding:10px;border-radius:10px;font-size:0.75rem;overflow:auto;"></pre>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const STORAGE_KEY = "findosa_barber_state_v1";
+    const DAYS = [
+      { idx: 1, label: "Lundi" },
+      { idx: 2, label: "Mardi" },
+      { idx: 3, label: "Mercredi" },
+      { idx: 4, label: "Jeudi" },
+      { idx: 5, label: "Vendredi" },
+      { idx: 6, label: "Samedi" },
+      { idx: 0, label: "Dimanche" }
+    ];
+
+    const DEFAULT_STATE = {
+      config: {
+        name: "Findosa Barber",
+        city: "Woluwe-Saint-Lambert, Bruxelles",
+        desc: "Coupes propres, barbe précise et service sur rendez-vous à Woluwe-Saint-Lambert.",
+        accent: "#d4af37",
+        pin: "1234",
+        slotStep: 15,
+        closedDates: [],
+        gallery: [],
+        schedule: {
+          0: { open: true, start: "09:00", end: "17:00" },
+          1: { open: false, start: "09:00", end: "17:00" },
+          2: { open: false, start: "09:00", end: "17:00" },
+          3: { open: false, start: "09:00", end: "17:00" },
+          4: { open: false, start: "09:00", end: "17:00" },
+          5: { open: false, start: "09:00", end: "17:00" },
+          6: { open: true, start: "09:00", end: "17:00" }
+        },
+        notifications: {
+          ejsService: "",
+          ejsTemplate: "",
+          ejsKey: "",
+          webhookUrl: ""
+        },
+        supabase: {
+          url: "",
+          key: ""
+        }
+      },
+      services: [
+        { id: "s1", name: "Coupe", duration: 45, price: 15 },
+        { id: "s2", name: "Coupe + Barbe", duration: 60, price: 20 },
+        { id: "s3", name: "Coupe + Bouc", duration: 45, price: 18 },
+        { id: "s4", name: "Barbe", duration: 15, price: 5 },
+        { id: "s5", name: "Contours", duration: 15, price: 10 }
+      ],
+      bookings: []
+    };
+
+    const SQL_SCRIPT = `create table if not exists public.findosa_state (
+  id text primary key,
+  payload jsonb not null,
+  updated_at timestamptz default now()
+);
+alter table public.findosa_state enable row level security;
+create policy "public_access" on public.findosa_state
+  for all using (true) with check (true);`;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+        return {
+          config: {
+            ...DEFAULT_STATE.config,
+            ...(parsed.config || {}),
+            schedule: { ...DEFAULT_STATE.config.schedule, ...((parsed.config && parsed.config.schedule) || {}) },
+            notifications: { ...DEFAULT_STATE.config.notifications, ...((parsed.config && parsed.config.notifications) || {}) },
+            supabase: { ...DEFAULT_STATE.config.supabase, ...((parsed.config && parsed.config.supabase) || {}) }
+          },
+          services: Array.isArray(parsed.services) && parsed.services.length ? parsed.services : DEFAULT_STATE.services,
+          bookings: Array.isArray(parsed.bookings) ? parsed.bookings : []
+        };
+      } catch {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    let state = loadState();
+    let selectedServiceId = state.services[0]?.id || "";
+    let selectedSlot = "";
+    let adminAuthenticated = false;
+
+    function saveLocal() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    async function syncCloudPush() {
+      saveLocal();
+      const { url, key } = state.config.supabase;
+      if (!url || !key) return;
+      try {
+        await fetch(`${url.replace(/\/$/, "")}/rest/v1/findosa_state`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "apikey": key,
+            "Authorization": `Bearer ${key}`,
+            "Prefer": "resolution=merge-duplicates"
+          },
+          body: JSON.stringify({ id: "main", payload: state, updated_at: new Date().toISOString() })
+        });
+      } catch (e) {
+        console.warn("Erreur sync Supabase:", e);
+      }
+    }
+
+    async function syncCloudPull() {
+      const { url, key } = state.config.supabase;
+      if (!url || !key) return false;
+      try {
+        const res = await fetch(`${url.replace(/\/$/, "")}/rest/v1/findosa_state?id=eq.main&select=payload`, {
+          headers: {
+            "apikey": key,
+            "Authorization": `Bearer ${key}`
+          }
+        });
+        if (!res.ok) return false;
+        const rows = await res.json();
+        if (Array.isArray(rows) && rows[0]?.payload) {
+          state = {
+            ...DEFAULT_STATE,
+            ...rows[0].payload,
+            config: { ...DEFAULT_STATE.config, ...(rows[0].payload.config || {}) }
+          };
+          saveLocal();
+          return true;
+        }
+      } catch (e) {
+        console.warn("Erreur lecture Supabase:", e);
+      }
+      return false;
+    }
+
+    function toMinutes(hhmm) {
+      const [h, m] = hhmm.split(":").map(Number);
+      return h * 60 + m;
+    }
+
+    function toHHMM(mins) {
+      const h = String(Math.floor(mins / 60)).padStart(2, "0");
+      const m = String(mins % 60).padStart(2, "0");
+      return `${h}:${m}`;
+    }
+
+    function getNextOpenDateStr() {
+      const d = new Date();
+      for (let i = 0; i < 21; i++) {
+        const cand = new Date(d.getFullYear(), d.getMonth(), d.getDate() + i);
+        const iso = cand.toISOString().slice(0, 10);
+        const dayCfg = state.config.schedule[cand.getDay()];
+        if (dayCfg?.open && !state.config.closedDates.includes(iso)) {
+          return iso;
+        }
+      }
+      return d.toISOString().slice(0, 10);
+    }
+
+    function computeSlots(dateStr, durationMins) {
+      if (!dateStr) return [];
+      if (state.config.closedDates.includes(dateStr)) return [];
+      const [y, m, d] = dateStr.split("-").map(Number);
+      const dayObj = new Date(y, m - 1, d);
+      const dayCfg = state.config.schedule[dayObj.getDay()];
+      if (!dayCfg || !dayCfg.open) return [];
+
+      const startM = toMinutes(dayCfg.start);
+      const endM = toMinutes(dayCfg.end);
+      const step = Number(state.config.slotStep) || 15;
+
+      const dayBookings = state.bookings.filter((b) => b.date === dateStr && b.status !== "cancelled");
+      const available = [];
+
+      for (let t = startM; t + durationMins <= endM; t += step) {
+        const slotEnd = t + durationMins;
+        const overlaps = dayBookings.some((b) => {
+          const bStart = toMinutes(b.time);
+          const bEnd = bStart + Number(b.duration);
+          return t < bEnd && slotEnd > bStart;
+        });
+        if (!overlaps) {
+          available.push(toHHMM(t));
+        }
+      }
+      return available;
+    }
+
+    function renderThemeAndHeader() {
+      document.documentElement.style.setProperty("--accent", state.config.accent || "#d4af37");
+      document.title = `${state.config.name} — ${state.config.city}`;
+      document.getElementById("hdrName").textContent = state.config.name;
+      document.getElementById("hdrSub").textContent = state.config.city;
+      document.getElementById("heroTitle").textContent = state.config.name;
+      document.getElementById("heroDesc").textContent = state.config.desc;
+      document.getElementById("pillLocation").textContent = `📍 ${state.config.city}`;
+
+      const openDays = DAYS.filter((d) => state.config.schedule[d.idx]?.open);
+      const hoursText = openDays.length
+        ? openDays.map((d) => `${d.label.slice(0, 3)} ${state.config.schedule[d.idx].start}–${state.config.schedule[d.idx].end}`).join(" • ")
+        : "Fermé temporairement";
+      document.getElementById("pillHours").textContent = `🕒 ${hoursText}`;
+
+      const cloudActive = Boolean(state.config.supabase.url && state.config.supabase.key);
+      document.getElementById("pillSync").textContent = cloudActive ? "☁️ Synchro active" : "💾 Mode local";
+
+      const gal = (state.config.gallery || []).filter(Boolean);
+      const galCard = document.getElementById("galleryCard");
+      const galGrid = document.getElementById("galleryGrid");
+      if (gal.length) {
+        galCard.classList.remove("hidden");
+        galGrid.innerHTML = gal.map((src) => `<img src="${src}" alt="Coupe ${state.config.name}" loading="lazy" />`).join("");
+      } else {
+        galCard.classList.add("hidden");
+      }
+    }
+
+    function renderServices() {
+      if (!state.services.some((s) => s.id === selectedServiceId)) {
+        selectedServiceId = state.services[0]?.id || "";
+      }
+      const box = document.getElementById("servicesList");
+      box.innerHTML = state.services.map((s) => `
+        <button type="button" class="service-item ${s.id === selectedServiceId ? "active" : ""}" data-sid="${s.id}">
+          <div class="service-top">
+            <span>${s.name}</span>
+            <span class="service-price">${s.price} €</span>
+          </div>
+          <div class="service-meta">${s.duration} min</div>
+        </button>
+      `).join("");
+
+      box.querySelectorAll(".service-item").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedServiceId = btn.dataset.sid;
+          selectedSlot = "";
+          renderServices();
+          renderSlots();
+        });
+      });
+    }
+
+    function renderSlots() {
+      const dateInput = document.getElementById("bookingDate");
+      if (!dateInput.value) {
+        dateInput.value = getNextOpenDateStr();
+      }
+      const srv = state.services.find((s) => s.id === selectedServiceId) || state.services[0];
+      const slots = computeSlots(dateInput.value, srv ? srv.duration : 30);
+      const container = document.getElementById("slotsContainer");
+
+      if (!slots.length) {
+        selectedSlot = "";
+        container.innerHTML = `<span class="muted">Aucun créneau disponible sur cette date.</span>`;
+        return;
+      }
+      if (!slots.includes(selectedSlot)) {
+        selectedSlot = slots[0];
+      }
+      container.innerHTML = slots.map((t) => `
+        <button type="button" class="slot-btn ${t === selectedSlot ? "selected" : ""}" data-time="${t}">${t}</button>
+      `).join("");
+
+      container.querySelectorAll(".slot-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          selectedSlot = b.dataset.time;
+          renderSlots();
+        });
+      });
+    }
+
+    function buildIcs(booking) {
+      const [y, m, d] = booking.date.split("-").map(Number);
+      const [hh, mm] = booking.time.split(":").map(Number);
+      const start = new Date(y, m - 1, d, hh, mm);
+      const end = new Date(start.getTime() + Number(booking.duration) * 60000);
+      const fmt = (dt) => `${dt.getFullYear()}${String(dt.getMonth() + 1).padStart(2, "0")}${String(dt.getDate()).padStart(2, "0")}T${String(dt.getHours()).padStart(2, "0")}${String(dt.getMinutes()).padStart(2, "0")}00`;
+      return [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "BEGIN:VEVENT",
+        `DTSTART:${fmt(start)}`,
+        `DTEND:${fmt(end)}`,
+        `SUMMARY:${booking.serviceName} — ${state.config.name}`,
+        `LOCATION:${state.config.city}`,
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ].join("\r\n");
+    }
+
+    async function sendNotifications(booking) {
+      const { ejsService, ejsTemplate, ejsKey, webhookUrl } = state.config.notifications;
+      const message = `${state.config.name} (${state.config.city}) : RDV confirmé le ${booking.date} à ${booking.time} pour ${booking.serviceName} (${booking.price} €).`;
+
+      if (ejsService && ejsTemplate && ejsKey) {
+        try {
+          await fetch("https://api.emailjs.com/api/v1.0/email/send", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              service_id: ejsService,
+              template_id: ejsTemplate,
+              user_id: ejsKey,
+              template_params: {
+                to_name: booking.clientName,
+                to_email: booking.clientEmail,
+                client_phone: booking.clientPhone,
+                service: booking.serviceName,
+                date: booking.date,
+                time: booking.time,
+                price: `${booking.price} €`,
+                shop_name: state.config.name,
+                message
+              }
+            })
+          });
+        } catch (e) {
+          console.warn("Erreur EmailJS:", e);
+        }
+      }
+
+      if (webhookUrl) {
+        try {
+          await fetch(webhookUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ ...booking, message, shop: state.config.name })
+          });
+        } catch (e) {
+          console.warn("Erreur Webhook:", e);
+        }
+      }
+
+      return message;
+    }
+
+    document.getElementById("bookingDate").addEventListener("change", () => {
+      selectedSlot = "";
+      renderSlots();
+    });
+
+    document.getElementById("bookingForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const srv = state.services.find((s) => s.id === selectedServiceId);
+      const date = document.getElementById("bookingDate").value;
+      if (!srv || !date || !selectedSlot) {
+        alert("Choisis une prestation, une date et un créneau.");
+        return;
+      }
+
+      const booking = {
+        id: "bk_" + Date.now(),
+        serviceName: srv.name,
+        duration: srv.duration,
+        price: srv.price,
+        date,
+        time: selectedSlot,
+        clientName: document.getElementById("clientName").value.trim(),
+        clientPhone: document.getElementById("clientPhone").value.trim(),
+        clientEmail: document.getElementById("clientEmail").value.trim(),
+        note: document.getElementById("clientNote").value.trim(),
+        status: "confirmed"
+      };
+
+      state.bookings.push(booking);
+      await syncCloudPush();
+      const msgText = await sendNotifications(booking);
+
+      const mailtoHref = `mailto:${encodeURIComponent(booking.clientEmail)}?subject=${encodeURIComponent("Confirmation RDV — " + state.config.name)}&body=${encodeURIComponent(msgText)}`;
+      const smsHref = `sms:${encodeURIComponent(booking.clientPhone)}?body=${encodeURIComponent(msgText)}`;
+      const icsBlob = new Blob([buildIcs(booking)], { type: "text/calendar;charset=utf-8" });
+      const icsUrl = URL.createObjectURL(icsBlob);
+
+      document.getElementById("bookingConfirmation").innerHTML = `
+        <div class="notice">
+          <strong>Rendez-vous enregistré !</strong><br/>
+          ${booking.clientName} • ${booking.serviceName} (${booking.price} €) le <strong>${booking.date}</strong> à <strong>${booking.time}</strong>.<br/>
+          <span class="muted">Email : ${booking.clientEmail} • SMS : ${booking.clientPhone}</span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+            <a class="btn btn-sm" href="${mailtoHref}">Envoyer Email</a>
+            <a class="btn btn-sm" href="${smsHref}">Envoyer SMS</a>
+            <a class="btn btn-sm btn-primary" href="${icsUrl}" download="findosa-rdv.ics">Ajouter au calendrier</a>
+          </div>
+        </div>
+      `;
+
+      e.target.reset();
+      selectedSlot = "";
+      renderSlots();
+      if (adminAuthenticated) renderAdminBookings();
+    });
+
+    function showClient() {
+      document.getElementById("clientApp").classList.remove("hidden");
+      document.getElementById("adminApp").classList.add("hidden");
+    }
+
+    function showAdmin() {
+      document.getElementById("clientApp").classList.add("hidden");
+      document.getElementById("adminApp").classList.remove("hidden");
+      if (adminAuthenticated) {
+        document.getElementById("adminLoginBox").classList.add("hidden");
+        document.getElementById("adminPanel").classList.remove("hidden");
+        renderAdminAll();
+      } else {
+        document.getElementById("adminLoginBox").classList.remove("hidden");
+        document.getElementById("adminPanel").classList.add("hidden");
+      }
+    }
+
+    document.getElementById("btnClientView").addEventListener("click", showClient);
+    document.getElementById("btnAdminToggle").addEventListener("click", showAdmin);
+
+    document.getElementById("pinSubmitBtn").addEventListener("click", async () => {
+      const val = document.getElementById("pinInput").value.trim();
+      if (val === state.config.pin) {
+        adminAuthenticated = true;
+        document.getElementById("pinError").textContent = "";
+        await syncCloudPull();
+        renderThemeAndHeader();
+        renderServices();
+        renderSlots();
+        showAdmin();
+      } else {
+        document.getElementById("pinError").textContent = "Code PIN incorrect.";
+      }
+    });
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const target = btn.dataset.tab;
+        ["tabPlanning", "tabSchedule", "tabServices", "tabCustom", "tabNotif", "tabCloud"].forEach((id) => {
+          document.getElementById(id).classList.toggle("hidden", id !== target);
+        });
+      });
+    });
+
+    function renderAdminBookings() {
+      const list = document.getElementById("adminBookingsList");
+      const active = state.bookings.filter((b) => b.status !== "cancelled").sort((a, b) => `${a.date} ${a.time}`.localeCompare(`${b.date} ${b.time}`));
+      if (!active.length) {
+        list.innerHTML = `<p class="muted">Aucun rendez-vous actif pour le moment.</p>`;
+        return;
+      }
+      list.innerHTML = active.map((b) => {
+        const txt = `${state.config.name} : rappel RDV ${b.date} à ${b.time} (${b.serviceName}).`;
+        return `
+          <div class="booking-row">
+            <div>
+              <strong>${b.date} à ${b.time}</strong> — ${b.serviceName} (${b.price} € • ${b.duration} min)<br/>
+              <span>${b.clientName}</span> • <span class="muted">${b.clientPhone} • ${b.clientEmail}</span>
+              ${b.note ? `<div class="muted">Note : ${b.note}</div>` : ""}
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <a class="btn btn-sm" href="sms:${encodeURIComponent(b.clientPhone)}?body=${encodeURIComponent(txt)}">SMS</a>
+              <a class="btn btn-sm" href="mailto:${encodeURIComponent(b.clientEmail)}?subject=${encodeURIComponent("Rappel RDV — " + state.config.name)}&body=${encodeURIComponent(txt)}">Email</a>
+              <button class="btn btn-sm btn-danger" data-cancel="${b.id}">Annuler</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      list.querySelectorAll("[data-cancel]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const target = state.bookings.find((x) => x.id === btn.dataset.cancel);
+          if (target) target.status = "cancelled";
+          await syncCloudPush();
+          renderAdminBookings();
+          renderSlots();
+        });
+      });
+    }
+
+    function renderScheduleEditor() {
+      const box = document.getElementById("scheduleEditor");
+      box.innerHTML = DAYS.map((d) => {
+        const cfg = state.config.schedule[d.idx] || { open: false, start: "09:00", end: "17:00" };
+        return `
+          <div class="day-row">
+            <label style="margin:0;color:var(--text);display:flex;align-items:center;gap:6px;">
+              <input type="checkbox" data-day-open="${d.idx}" ${cfg.open ? "checked" : ""} style="width:auto;" />
+              ${d.label}
+            </label>
+            <input type="time" data-day-start="${d.idx}" value="${cfg.start}" />
+            <input type="time" data-day-end="${d.idx}" value="${cfg.end}" />
+          </div>
+        `;
+      }).join("");
+      document.getElementById("slotStepSelect").value = String(state.config.slotStep || 15);
+      document.getElementById("closedDatesInput").value = (state.config.closedDates || []).join(", ");
+    }
+
+    document.getElementById("saveScheduleBtn").addEventListener("click", async () => {
+      DAYS.forEach((d) => {
+        const open = document.querySelector(`[data-day-open="${d.idx}"]`).checked;
+        const start = document.querySelector(`[data-day-start="${d.idx}"]`).value || "09:00";
+        const end = document.querySelector(`[data-day-end="${d.idx}"]`).value || "17:00";
+        state.config.schedule[d.idx] = { open, start, end };
+      });
+      state.config.slotStep = Number(document.getElementById("slotStepSelect").value) || 15;
+      state.config.closedDates = document.getElementById("closedDatesInput").value
+        .split(",")
+        .map((s) => s.trim())
+        .filter(Boolean);
+      await syncCloudPush();
+      renderThemeAndHeader();
+      renderSlots();
+      alert("Horaires enregistrés.");
+    });
+
+    function renderServicesEditor() {
+      const box = document.getElementById("servicesEditor");
+      box.innerHTML = state.services.map((s, i) => `
+        <div class="booking-row" style="flex-direction:row;align-items:center;justify-content:space-between;">
+          <div>
+            <strong>${s.name}</strong> — ${s.duration} min — <span style="color:var(--accent);">${s.price} €</span>
+          </div>
+          <button class="btn btn-sm btn-danger" data-del-srv="${i}">Supprimer</button>
+        </div>
+      `).join("");
+
+      box.querySelectorAll("[data-del-srv]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          if (state.services.length <= 1) return alert("Garde au moins une prestation.");
+          state.services.splice(Number(btn.dataset.delSrv), 1);
+          await syncCloudPush();
+          renderServicesEditor();
+          renderServices();
+          renderSlots();
+        });
+      });
+    }
+
+    document.getElementById("addServiceBtn").addEventListener("click", async () => {
+      const name = document.getElementById("newSrvName").value.trim();
+      const price = Number(document.getElementById("newSrvPrice").value);
+      const duration = Number(document.getElementById("newSrvDuration").value);
+      if (!name || isNaN(price) || isNaN(duration) || duration <= 0) {
+        return alert("Remplis le nom, le prix et la durée.");
+      }
+      state.services.push({ id: "s_" + Date.now(), name, price, duration });
+      document.getElementById("newSrvName").value = "";
+      document.getElementById("newSrvPrice").value = "";
+      document.getElementById("newSrvDuration").value = "";
+      await syncCloudPush();
+      renderServicesEditor();
+      renderServices();
+      renderSlots();
+    });
+
+    function renderCustomAndConfigInputs() {
+      document.getElementById("cfgName").value = state.config.name;
+      document.getElementById("cfgCity").value = state.config.city;
+      document.getElementById("cfgAccent").value = state.config.accent || "#d4af37";
+      document.getElementById("cfgPin").value = state.config.pin;
+      document.getElementById("cfgDesc").value = state.config.desc;
+      document.getElementById("cfgGallery").value = (state.config.gallery || []).join("\n");
+
+      document.getElementById("ejsService").value = state.config.notifications.ejsService || "";
+      document.getElementById("ejsTemplate").value = state.config.notifications.ejsTemplate || "";
+      document.getElementById("ejsKey").value = state.config.notifications.ejsKey || "";
+      document.getElementById("webhookUrl").value = state.config.notifications.webhookUrl || "";
+
+      document.getElementById("sbUrl").value = state.config.supabase.url || "";
+      document.getElementById("sbKey").value = state.config.supabase.key || "";
+      document.getElementById("sqlBox").textContent = SQL_SCRIPT;
+    }
+
+    document.getElementById("saveCustomBtn").addEventListener("click", async () => {
+      state.config.name = document.getElementById("cfgName").value.trim() || "Findosa Barber";
+      state.config.city = document.getElementById("cfgCity").value.trim() || "Woluwe-Saint-Lambert, Bruxelles";
+      state.config.accent = document.getElementById("cfgAccent").value || "#d4af37";
+      const newPin = document.getElementById("cfgPin").value.trim();
+      if (newPin) state.config.pin = newPin;
+      state.config.desc = document.getElementById("cfgDesc").value.trim();
+      state.config.gallery = document.getElementById("cfgGallery").value.split("\n").map((l) => l.trim()).filter(Boolean);
+      await syncCloudPush();
+      renderThemeAndHeader();
+      alert("Identité et apparence enregistrées.");
+    });
+
+    document.getElementById("saveNotifBtn").addEventListener("click", async () => {
+      state.config.notifications = {
+        ejsService: document.getElementById("ejsService").value.trim(),
+        ejsTemplate: document.getElementById("ejsTemplate").value.trim(),
+        ejsKey: document.getElementById("ejsKey").value.trim(),
+        webhookUrl: document.getElementById("webhookUrl").value.trim()
+      };
+      await syncCloudPush();
+      alert("Réglages Email & SMS enregistrés.");
+    });
+
+    document.getElementById("saveCloudBtn").addEventListener("click", async () => {
+      state.config.supabase = {
+        url: document.getElementById("sbUrl").value.trim(),
+        key: document.getElementById("sbKey").value.trim()
+      };
+      await syncCloudPull();
+      await syncCloudPush();
+      renderThemeAndHeader();
+      renderServices();
+      renderSlots();
+      renderAdminAll();
+      alert("Synchronisation mise à jour.");
+    });
+
+    document.getElementById("copySqlBtn").addEventListener("click", () => {
+      navigator.clipboard?.writeText(SQL_SCRIPT);
+      alert("Script SQL copié.");
+    });
+
+    document.getElementById("refreshCloudBtn").addEventListener("click", async () => {
+      await syncCloudPull();
+      renderThemeAndHeader();
+      renderServices();
+      renderSlots();
+      renderAdminAll();
+    });
+
+    function renderAdminAll() {
+      renderAdminBookings();
+      renderScheduleEditor();
+      renderServicesEditor();
+      renderCustomAndConfigInputs();
+    }
+
+    (async function init() {
+      await syncCloudPull();
+      renderThemeAndHeader();
+      renderServices();
+      renderSlots();
+    })();
+  </script>
+</body>
+</html>
